@@ -119,7 +119,7 @@ public class CreatorUtil {
 
 		return toCreator(
 			true, portal,
-			() -> _containsNestedFieldsValue(dtoConverterContext, "profileURL"),
+			() -> _hasNestedFieldsValue(dtoConverterContext, "profileURL"),
 			user,
 			() -> _isUserGroupBriefs(user.getCompanyId(), dtoConverterContext));
 	}
@@ -145,7 +145,7 @@ public class CreatorUtil {
 
 	public static Creator toCreator(Portal portal, UriInfo uriInfo, User user) {
 		return toCreator(
-			true, portal, () -> _containsNestedFieldsValue(uriInfo), user,
+			true, portal, () -> _hasNestedFieldsValue(uriInfo), user,
 			() -> false);
 	}
 
@@ -153,7 +153,7 @@ public class CreatorUtil {
 		return toCreator(true, portal, user);
 	}
 
-	private static boolean _containsNestedFieldsValue(
+	private static boolean _hasNestedFieldsValue(
 		DTOConverterContext dtoConverterContext, String value) {
 
 		if ((dtoConverterContext == null) ||
@@ -165,7 +165,7 @@ public class CreatorUtil {
 		return true;
 	}
 
-	private static boolean _containsNestedFieldsValue(UriInfo uriInfo) {
+	private static boolean _hasNestedFieldsValue(UriInfo uriInfo) {
 		if (uriInfo == null) {
 			return false;
 		}
